@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#111816" />
+    <meta
+      name="description"
+      content="Inspect ten generals’ dispatches, identify invalid orders and choose a council decision in this Aouf classroom game."
+    />
+    <title>Byzantine Generals · Aouf</title>
+    <link rel="icon" href="assets/aouf.png" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="engine.js"></script>
+    <script defer src="game.js"></script>
+  </head>
+  <body>
+    <header class="top">
+      <div class="topinner">
+        <div class="brand">
+          <img src="assets/aouf.png" alt="Aouf" /><i></i
+          ><span id="brand"></span>
+        </div>
+        <nav>
+          <button class="navbtn" id="help"></button
+          ><button class="navbtn language" id="language"></button>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <div class="hero">
+        <div>
+          <div class="roundtag"><i></i><span id="round"></span></div>
+          <h1 id="title"></h1>
+          <p id="sub"></p>
+        </div>
+        <button class="btn outline" id="new"></button>
+      </div>
+      <div class="gamegrid">
+        <section class="panel map-panel" aria-labelledby="mapTitle">
+          <div class="panelhead">
+            <div class="headtext">
+              <span class="headicon" id="mapIcon"></span>
+              <h2 id="mapTitle"></h2>
+            </div>
+            <span id="mapCount" class="meta"></span>
+          </div>
+          <div id="map" class="map">
+            <div id="mapRooms"></div>
+            <button id="keep" class="keep"></button
+            ><span class="compass" aria-hidden="true"><b>N</b><i>✥</i></span>
+          </div>
+          <div class="mapfoot">
+            <span id="selectHint"></span>
+            <div class="legend" id="legend"></div>
+          </div>
+        </section>
+        <aside class="panel rulepanel" aria-labelledby="ruleTitle">
+          <div class="panelhead">
+            <div class="headtext">
+              <span class="headicon" id="ruleIcon"></span>
+              <h2 id="ruleTitle"></h2>
+            </div>
+          </div>
+          <div class="rulesbody">
+            <p id="rulesIntro"></p>
+            <dl id="rules"></dl>
+          </div>
+          <div class="example">
+            <span class="tiny" id="sampleLabel"></span>
+            <div id="samplePaper"></div>
+          </div>
+        </aside>
+      </div>
+      <section class="panel council" aria-labelledby="councilTitle">
+        <div class="councilhead">
+          <span class="sigil" id="councilIcon"></span>
+          <div>
+            <h2 id="councilTitle"></h2>
+            <p id="decisionHint"></p>
+          </div>
+        </div>
+        <div class="progress">
+          <div>
+            <span id="reviewLabel"></span><strong id="reviewCount"></strong>
+          </div>
+          <div id="segments"></div>
+        </div>
+        <button class="btn gold" id="decide"></button>
+      </section>
+      <div
+        class="statusline"
+        id="status"
+        role="status"
+        aria-live="polite"
+      ></div>
+    </main>
+    <footer class="donations" aria-labelledby="donateTitle">
+      <div class="donation-inner">
+        <h2 id="donateTitle"></h2><p id="donateIntro"></p>
+        <div class="wallet-grid">
+          <section class="wallet-card">
+            <h3 id="lightningTitle"></h3><p id="lightningHelp"></p>
+            <code id="lightningAddress" dir="ltr">chipteeth77@phoenixwallet.me</code>
+            <button class="btn outline" id="lightningCopy" data-wallet="lightning"></button>
+          </section>
+          <section class="wallet-card">
+            <h3 id="chainTitle"></h3><p id="chainHelp"></p>
+            <code id="chainAddress" dir="ltr">bc1qx2eanhurvpwnctpknkc2lw4up3qxlkf3cn3d6w</code>
+            <button class="btn outline" id="chainCopy" data-wallet="chain"></button>
+          </section>
+        </div><p id="copyStatus" role="status" aria-live="polite"></p>
+      </div>
+    </footer>
+    <dialog id="dialog">
+      <div class="dialogtop">
+        <span class="roundtag" id="dialogLabel"></span
+        ><button class="iconbtn" id="close" autofocus></button>
+      </div>
+      <div id="dialogContent"></div>
+    </dialog>
+  </body>
+</html>
